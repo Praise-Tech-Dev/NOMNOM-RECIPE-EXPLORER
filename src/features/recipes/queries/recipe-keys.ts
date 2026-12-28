@@ -9,4 +9,6 @@ export const recipeKeys = {
   byMeal: (mealType: string) => [...recipeKeys.all, "meal", mealType] as const,
   details: () => [...recipeKeys.all, "detail"] as const,
   detail: (recipeId: number) => [...recipeKeys.details(), recipeId] as const,
+  authors: () => [...recipeKeys.all, "author"] as const,
+  author: (userId: number) => [...recipeKeys.authors(), userId] as const,
 };

@@ -3,6 +3,18 @@ import type { Recipe } from "../types/recipe.types";
 import { apiClient } from "../../../shared/api/api-client";
 import type { RecipeListParams } from "../types/recipe-list-params";
 import type { AddRecipeInput } from "../types/add-recipe-input";
+import type { RecipeAuthor } from "../types/recipe-author.types";
+
+export const getRecipeAuthor = async (
+  userId: number,
+  signal?: AbortSignal,
+): Promise<RecipeAuthor> => {
+  const searchParams = new URLSearchParams({
+    select: "firstName,lastName",
+  });
+
+  return apiClient<RecipeAuthor>(`users/${userId}?${searchParams}`, { signal });
+};
 
 export const getRecipes = async (
   params: RecipeListParams,

@@ -17,7 +17,7 @@ export function QuickMeal() {
   if (isError) return <ErrorState message="Unable to load recipes." />;
 
   return (
-    <section className="max-w-7xl mx-auto">
+    <section className="w-full py-4">
       <h2>Quick Meals</h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

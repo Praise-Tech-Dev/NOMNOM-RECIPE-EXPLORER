@@ -13,7 +13,7 @@
   --color-accent: #ffd166;
 
   /* Backgrounds */
-  --color-background: #fffaf5;
+  --color-background: #ffffff;
   --color-surface: #ffffff;
   --color-surface-muted: #f8f5f2;
 
@@ -80,11 +80,6 @@ img {
 
 button {
   cursor: pointer;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
 }
 
 #root {

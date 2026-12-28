@@ -5,10 +5,10 @@ import SavedRecipeDrawer from "../features/recipes/components/saved-recipe-drawe
 
 export default function MainLayout() {
   return (
-    <div className="mx-auto px-4 md:px-8">
+    <div className="mx-auto w-full max-w-7xl">
       <Header />
 
-      <main className="pt-16 ">
+      <main className="pt-16">
         <Outlet />
       </main>
         

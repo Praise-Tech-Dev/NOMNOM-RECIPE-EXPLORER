@@ -1,5 +1,10 @@
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
-import { getRecipe, getRecipes, getRecipeTags } from "../api/recipes-api";
+import {
+  getRecipe,
+  getRecipeAuthor,
+  getRecipes,
+  getRecipeTags,
+} from "../api/recipes-api";
 import { recipeKeys } from "./recipe-keys";
 import type { RecipeListParams } from "../types/recipe-list-params";
 
@@ -18,6 +23,14 @@ export const recipeDetailOptions = (id: number) => {
     queryKey: recipeKeys.detail(id),
     queryFn: ({ signal }) => getRecipe(id, signal),
     staleTime: 5* 60 * 1000,
+  });
+};
+
+export const recipeAuthorOptions = (userId: number) => {
+  return queryOptions({
+    queryKey: recipeKeys.author(userId),
+    queryFn: ({ signal }) => getRecipeAuthor(userId, signal),
+    staleTime: 5 * 60 * 1000,
   });
 };
 
