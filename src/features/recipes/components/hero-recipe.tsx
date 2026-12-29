@@ -28,7 +28,7 @@ export default function HeroRecipeSection({
   return (
     <section
       aria-labelledby="featured-recipe-title"
-      className="w-full py-8 sm:py-10"
+      className="w-full py-8 sm:pt-10 sm:pb-15"
     >
       <div className="grid items-center gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-8">
         <RecipeLink
