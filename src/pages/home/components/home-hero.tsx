@@ -15,7 +15,7 @@ export default function HomeHero() {
       <section
         aria-labelledby="featured-recipe-heading"
         aria-busy="true"
-        className="w-full py-8 sm:py-10"
+        className="w-full py-home-section"
       >
         <h1 id="featured-recipe-heading" className="sr-only">
           Featured recipe
@@ -44,12 +44,9 @@ export default function HomeHero() {
     return (
       <section
         aria-labelledby="featured-recipe-heading"
-        className="w-full py-8 sm:py-10"
+        className="w-full py-home-section"
       >
-        <div
-          role="alert"
-          className="bg-white py-6 sm:py-10"
-        >
+        <div role="alert" className="bg-white">
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#e4381b]">
             Featured recipe
           </p>
@@ -81,9 +78,9 @@ export default function HomeHero() {
     return (
       <section
         aria-labelledby="featured-recipe-heading"
-        className="w-full py-8 sm:py-10"
+        className="w-full py-home-section"
       >
-        <div className="bg-white py-6 sm:py-10">
+        <div className="bg-white">
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#e4381b]">
             Featured recipe
           </p>

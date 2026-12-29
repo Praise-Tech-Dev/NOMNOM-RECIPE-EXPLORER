@@ -6,7 +6,7 @@ export default function Category() {
   return (
     <section
       aria-labelledby="browse-meal-types-heading"
-      className="mt-2 border-t-2  border-stone-400 pt-8 sm:pt-15"
+      className="border-t border-stone-300 pt-home-section"
     >
       <h2 id="browse-meal-types-heading" className="sr-only">
         Browse recipes by meal type
