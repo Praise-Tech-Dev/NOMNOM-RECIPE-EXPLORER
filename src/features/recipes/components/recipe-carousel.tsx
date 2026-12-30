@@ -125,7 +125,7 @@ export function RecipeCarousel({
           <ul
             id={trackId}
             ref={trackRef}
-            className="scrollbar-hidden flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth motion-reduce:scroll-auto"
+            className="scrollbar-hidden flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-smooth px-2 py-2 motion-reduce:scroll-auto"
           >
             {recipes.map((recipe) => (
               <li

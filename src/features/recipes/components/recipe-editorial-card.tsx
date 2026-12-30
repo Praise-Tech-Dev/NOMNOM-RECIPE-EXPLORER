@@ -95,9 +95,10 @@ export function RecipeEditorialCard({
           <RecipeLink
             recipeId={recipe.id}
             to={`/recipes/${recipe.id}`}
+            title={recipe.name}
             className="mt-1 block text-[#292521] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92e16]"
           >
-            <h3 className="line-clamp-2 font-serif text-lg leading-tight sm:text-xl">
+            <h3 className="truncate font-serif text-lg leading-tight sm:text-xl">
               {recipe.name}
             </h3>
           </RecipeLink>

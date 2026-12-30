@@ -16,7 +16,7 @@ export default function Header() {
         {/* Logo */}
         <NavLink
           to="/"
-          className="font-serif text-2xl font-bold italic text-[#f04426]/90 transition-colors hover:text-[#ff6549] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f04426]"
+          className="font-serif text-2xl font-bold italic text-[#e4381b] transition-colors hover:text-[#ff6549] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f04426]"
           onClick={closeMenu}
         >
           NomNom
@@ -90,7 +90,7 @@ export default function Header() {
             >
               Recipes
             </NavLink>
-            
+
             <button
               type="button"
               onClick={() => {
