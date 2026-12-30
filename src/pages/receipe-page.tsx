@@ -26,7 +26,9 @@ export default function RecipePage() {
   const order = (searchParams.get("order") as SortOrder) || undefined;
   const tag = searchParams.get("tag") || "";
   const mealType = searchParams.get("mealType") || "";
-  const isFiltering = Boolean(q || tag || mealType);
+  const isTopRatedView =
+    sortBy === "rating" && order === "desc" && !q && !tag && !mealType;
+  const isFiltering = Boolean(q || tag || mealType || sortBy || order);
   // Assuming a total of 100 recipes and 6 recipes per page
   const pageSize = 6;
 
@@ -378,7 +380,9 @@ export default function RecipePage() {
         params={params}
       />
 
-      <h2 className="text-lg font-bold">All recipes</h2>
+      <h2 className="text-lg font-bold">
+        {isTopRatedView ? "Top Rated Recipes" : "All recipes"}
+      </h2>
 
       <div
         className={

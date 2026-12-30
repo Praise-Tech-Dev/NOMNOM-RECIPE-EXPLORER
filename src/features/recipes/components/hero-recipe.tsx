@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
-import fallbackRecipeImage from "../../../assets/fallback-recipe-image.webp";
 import { useRecipeAuthor } from "../queries/use-recipe-author";
 import RecipeLink from "./recipe-link";
+import { RecipeImage } from "./recipe-image";
 import type { Recipe } from "../types/recipe.types";
 
 type HeroRecipeSectionProps = {
@@ -37,14 +37,10 @@ export default function HeroRecipeSection({
           aria-label={`View ${recipe.name} recipe`}
           className="group relative block aspect-4/3 w-full overflow-hidden bg-slate-100"
         >
-          <img
+          <RecipeImage
             src={recipe.image}
             alt={recipe.name}
             loading="eager"
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = fallbackRecipeImage;
-            }}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
         </RecipeLink>

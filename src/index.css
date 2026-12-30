@@ -3,3 +3,12 @@
 @theme {
   --spacing-home-section: clamp(2.5rem, 4vw, 3.5rem);
 }
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}

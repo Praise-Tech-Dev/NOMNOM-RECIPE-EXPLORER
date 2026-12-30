@@ -1,11 +1,11 @@
 import { BookmarkIcon, Star } from "lucide-react";
 import { useSelector } from "@tanstack/react-store";
-import fallbackRecipeImage from "../../../assets/fallback-recipe-image.webp";
 import { useRecipeAuthor } from "../queries/use-recipe-author";
 import { recipeStore, toggleSavedRecipe } from "../store/recipe-ui-store";
 import type { Recipe } from "../types/recipe.types";
 import { Card } from "./Card";
 import RecipeLink from "./recipe-link";
+import { RecipeImage } from "./recipe-image";
 
 type RecipeEditorialCardProps = {
   recipe: Recipe;
@@ -62,14 +62,10 @@ export function RecipeEditorialCard({
             aria-label={`View ${recipe.name} recipe`}
             className="group absolute inset-0 block"
           >
-            <img
+            <RecipeImage
               src={recipe.image}
               alt={recipe.name}
               loading="lazy"
-              onError={(event) => {
-                event.currentTarget.onerror = null;
-                event.currentTarget.src = fallbackRecipeImage;
-              }}
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </RecipeLink>
@@ -124,7 +120,10 @@ export function RecipeEditorialCard({
                 }
               />
             ))}
-            <span className="ml-1">({recipe.reviewCount})</span>
+            <span className="ml-1 font-semibold text-[#292521]">
+              {recipe.rating.toFixed(1)}
+            </span>
+            <span className="text-slate-500">({recipe.reviewCount})</span>
           </div>
         </div>
       </div>

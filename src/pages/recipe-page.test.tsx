@@ -92,4 +92,12 @@ describe("RecipePage Debounced Search", () => {
     expect(locationText).toContain("q=pasta");
     expect(locationText).toContain("page=1");
   });
+
+  it("labels the rating-descending collection as Top Rated Recipes", () => {
+    renderWithProviders("/recipes?sortBy=rating&order=desc");
+
+    expect(
+      screen.getByRole("heading", { name: "Top Rated Recipes" }),
+    ).toBeInTheDocument();
+  });
 });
