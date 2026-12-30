@@ -14,7 +14,11 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-30 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
         {/* Logo */}
-        <NavLink to="/" className="text-2xl font-bold" onClick={closeMenu}>
+        <NavLink
+          to="/"
+          className="font-serif text-2xl font-bold italic text-[#f04426]/90 transition-colors hover:text-[#ff6549] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f04426]"
+          onClick={closeMenu}
+        >
           NomNom
         </NavLink>
 

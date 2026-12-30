@@ -1,4 +1,4 @@
-export type SortField = "name" | "rating" | "cookTimeMinutes";
+export type SortField = "name" | "rating" | "reviewCount" | "cookTimeMinutes";
 export type SortOrder = "asc" | "desc";
 
 export interface RecipeListParams {

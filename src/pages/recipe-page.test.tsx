@@ -100,4 +100,12 @@ describe("RecipePage Debounced Search", () => {
       screen.getByRole("heading", { name: "Top Rated Recipes" }),
     ).toBeInTheDocument();
   });
+
+  it("labels the review-count-descending collection as Most Reviewed Recipes", () => {
+    renderWithProviders("/recipes?sortBy=reviewCount&order=desc");
+
+    expect(
+      screen.getByRole("heading", { name: "Most Reviewed Recipes" }),
+    ).toBeInTheDocument();
+  });
 });

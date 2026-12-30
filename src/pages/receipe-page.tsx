@@ -28,6 +28,8 @@ export default function RecipePage() {
   const mealType = searchParams.get("mealType") || "";
   const isTopRatedView =
     sortBy === "rating" && order === "desc" && !q && !tag && !mealType;
+  const isMostReviewedView =
+    sortBy === "reviewCount" && order === "desc" && !q && !tag && !mealType;
   const isFiltering = Boolean(q || tag || mealType || sortBy || order);
   // Assuming a total of 100 recipes and 6 recipes per page
   const pageSize = 6;
@@ -260,6 +262,7 @@ export default function RecipePage() {
               <option value="">Sort by ...</option>
               <option value="name">Name</option>
               <option value="rating">Rating</option>
+              <option value="reviewCount">Most Reviewed</option>
               <option value="cookTimeMinutes">Cook Time</option>
             </select>
             <ChevronDown
@@ -381,7 +384,11 @@ export default function RecipePage() {
       />
 
       <h2 className="text-lg font-bold">
-        {isTopRatedView ? "Top Rated Recipes" : "All recipes"}
+        {isTopRatedView
+          ? "Top Rated Recipes"
+          : isMostReviewedView
+            ? "Most Reviewed Recipes"
+            : "All recipes"}
       </h2>
 
       <div
