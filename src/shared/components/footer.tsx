@@ -3,6 +3,13 @@ import { openSavedRecipeDrawer } from "../../features/recipes/store/recipe-ui-st
 
 const currentYear = new Date().getFullYear();
 
+const footerLinkClassName =
+  "transition-colors underline-offset-4 hover:text-white hover:underline focus-visible:text-white focus-visible:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
+
+const scrollToPageStart = () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
 export default function Footer() {
   return (
     <footer className="bg-[#22211f] text-stone-100">
@@ -10,7 +17,8 @@ export default function Footer() {
         <div>
           <Link
             to="/"
-            className="inline-block font-serif text-2xl font-bold italic text-[#f04426] transition-colors hover:text-[#ff6549] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            onClick={scrollToPageStart}
+            className="inline-block font-serif text-2xl font-bold italic text-[#f04426] transition-colors hover:text-[#ff6549] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             NomNom
           </Link>
@@ -24,12 +32,20 @@ export default function Footer() {
           <h2 className="font-serif text-lg font-semibold">Quick Links</h2>
           <ul className="mt-4 space-y-3 text-sm text-stone-300">
             <li>
-              <Link className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" to="/">
+              <Link
+                className={footerLinkClassName}
+                onClick={scrollToPageStart}
+                to="/"
+              >
                 Home
               </Link>
             </li>
             <li>
-              <Link className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" to="/recipes">
+              <Link
+                className={footerLinkClassName}
+                onClick={scrollToPageStart}
+                to="/recipes"
+              >
                 Browse Recipes
               </Link>
             </li>
@@ -50,7 +66,8 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-stone-300">
             <li>
               <Link
-                className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className={footerLinkClassName}
+                onClick={scrollToPageStart}
                 to="/recipes?sortBy=rating&order=desc"
               >
                 Top Rated Recipes
@@ -58,10 +75,11 @@ export default function Footer() {
             </li>
             <li>
               <Link
-                className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className={footerLinkClassName}
+                onClick={scrollToPageStart}
                 to="/recipes?sortBy=reviewCount&order=desc"
               >
-                Most Reviewed Recipes
+                Most Popular Recipes
               </Link>
             </li>
           </ul>

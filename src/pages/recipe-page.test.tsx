@@ -119,11 +119,27 @@ describe("RecipePage Debounced Search", () => {
     ).toBeInTheDocument();
   });
 
-  it("labels the review-count-descending collection as Most Reviewed Recipes", () => {
+  it("labels the review-count-descending collection as Most Popular Recipes", () => {
     renderWithProviders("/recipes?sortBy=reviewCount&order=desc");
 
     expect(
-      screen.getByRole("heading", { name: "Most Reviewed Recipes" }),
+      screen.getByRole("heading", { name: "Most Popular Recipes" }),
+    ).toBeInTheDocument();
+  });
+
+  it("labels meal-type-filtered results with the selected meal type", () => {
+    renderWithProviders("/recipes?mealType=Breakfast");
+
+    expect(
+      screen.getByRole("heading", { name: "Breakfast Recipes" }),
+    ).toBeInTheDocument();
+  });
+
+  it("labels tag-filtered results with the selected tag", () => {
+    renderWithProviders("/recipes?tag=Italian");
+
+    expect(
+      screen.getByRole("heading", { name: "Italian Recipes" }),
     ).toBeInTheDocument();
   });
 

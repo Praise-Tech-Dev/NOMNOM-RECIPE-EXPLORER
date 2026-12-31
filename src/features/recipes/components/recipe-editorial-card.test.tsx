@@ -63,7 +63,10 @@ describe("RecipeEditorialCard compact variant", () => {
         name: "Slow-Roasted Tomato and Herb Pasta",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Italian")).toBeInTheDocument();
+    const cuisinePill = screen.getByText("Italian");
+    expect(cuisinePill).toBeInTheDocument();
+    expect(cuisinePill).toHaveClass("shadow-sm");
+    expect(cuisinePill).not.toHaveClass("border");
     expect(screen.getByText("10 min prep")).toBeInTheDocument();
     expect(screen.getByText("By Jamie Lee")).toBeInTheDocument();
     expect(

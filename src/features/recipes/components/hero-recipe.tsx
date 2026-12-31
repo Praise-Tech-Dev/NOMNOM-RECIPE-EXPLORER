@@ -8,6 +8,9 @@ type HeroRecipeSectionProps = {
   recipe: Recipe;
 };
 
+const recipeDetailPillClassName =
+  "rounded-full bg-[#fff3ef] px-3 py-1.5 text-xs text-[#8f2d1b] shadow-sm";
+
 export default function HeroRecipeSection({
   recipe,
 }: HeroRecipeSectionProps) {
@@ -101,15 +104,15 @@ export default function HeroRecipeSection({
 
           <ul
             aria-label="Recipe details"
-            className="mt-4 flex flex-wrap gap-2 text-xs text-slate-700"
+            className="mt-4 flex flex-wrap gap-2"
           >
-            <li className="rounded-full border border-orange-100 bg-orange-50/80 px-3 py-1.5">
+            <li className={recipeDetailPillClassName}>
               {recipe.cuisine}
             </li>
-            <li className="rounded-full border border-orange-100 bg-orange-50/80 px-3 py-1.5">
+            <li className={recipeDetailPillClassName}>
               {totalTime} min
             </li>
-            <li className="rounded-full border border-orange-100 bg-orange-50/80 px-3 py-1.5">
+            <li className={recipeDetailPillClassName}>
               Serves {recipe.servings}
             </li>
           </ul>

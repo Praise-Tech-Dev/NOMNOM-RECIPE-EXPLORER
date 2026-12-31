@@ -81,7 +81,7 @@ export function RecipeEditorialCard({
 
         <div className="min-w-0 p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="inline-flex max-w-full wrap-break-word rounded-full border border-[#f1c7bb] bg-[#fff3ef] px-2.5 py-1 text-xs font-semibold leading-4 text-[#8f2d1b]">
+            <span className="inline-flex max-w-full wrap-break-word rounded-full bg-[#fff3ef] px-2.5 py-1 text-xs font-semibold leading-4 text-[#8f2d1b] shadow-sm">
               {recipe.cuisine}
             </span>
             <span className="text-[0.62rem] font-bold uppercase tracking-[0.15em] text-[#e4381b]">

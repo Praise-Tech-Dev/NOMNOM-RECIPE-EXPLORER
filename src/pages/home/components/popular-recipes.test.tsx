@@ -37,7 +37,7 @@ const recipe: Recipe = {
   mealType: ["Dinner"],
 };
 
-function renderMostReviewed() {
+function renderMostPopular() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   });
@@ -77,7 +77,7 @@ describe("PopularRecipes", () => {
   });
 
   it("shows a review-count-sorted carousel with an accessible way to explore it", () => {
-    renderMostReviewed();
+    renderMostPopular();
 
     expect(
       screen.getByRole("heading", { name: "Most Popular Recipes" }),
@@ -86,11 +86,11 @@ describe("PopularRecipes", () => {
       screen.getByRole("link", { name: "View All Most Popular" }),
     ).toHaveAttribute("href", "/recipes?sortBy=reviewCount&order=desc");
     expect(
-      screen.getByRole("region", { name: "Most Reviewed recipes" }),
+      screen.getByRole("region", { name: "Most Popular recipes" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Swipe to explore")).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Next Most Reviewed recipes" }),
+      screen.getByRole("button", { name: "Next Most Popular recipes" }),
     ).toBeInTheDocument();
     expect(mockUseRecipes).toHaveBeenCalledWith(
       {
@@ -113,10 +113,10 @@ describe("PopularRecipes", () => {
       refetch: vi.fn(),
     });
 
-    renderMostReviewed();
+    renderMostPopular();
 
     expect(
-      screen.getByText("No reviewed recipes are available yet."),
+      screen.getByText("No popular recipes are available yet."),
     ).toBeInTheDocument();
   });
 });

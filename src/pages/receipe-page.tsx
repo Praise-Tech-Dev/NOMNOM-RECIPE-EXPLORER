@@ -27,9 +27,20 @@ export default function RecipePage() {
   const mealType = searchParams.get("mealType") || "";
   const isTopRatedView =
     sortBy === "rating" && order === "desc" && !q && !tag && !mealType;
-  const isMostReviewedView =
+  const isMostPopularView =
     sortBy === "reviewCount" && order === "desc" && !q && !tag && !mealType;
   const isFiltering = Boolean(q || tag || mealType || sortBy || order);
+  const pageTitle = q
+    ? `Search Results for "${q}"`
+    : mealType
+      ? `${mealType} Recipes`
+      : tag
+        ? `${tag} Recipes`
+        : isTopRatedView
+          ? "Top Rated Recipes"
+          : isMostPopularView
+            ? "Most Popular Recipes"
+            : "All Recipes";
   // Assuming a total of 100 recipes and 6 recipes per page
   const pageSize = 6;
 
@@ -298,7 +309,7 @@ export default function RecipePage() {
               <option value="">Sort by ...</option>
               <option value="name">Name</option>
               <option value="rating">Rating</option>
-              <option value="reviewCount">Most Reviewed</option>
+              <option value="reviewCount">Most Popular</option>
               <option value="cookTimeMinutes">Cook Time</option>
             </select>
             <ChevronDown
@@ -426,11 +437,7 @@ export default function RecipePage() {
             {isFiltering ? "Your search" : "Find your next favorite"}
           </p>
           <h1 className="mt-1 font-serif text-2xl tracking-tight text-[#292521] sm:text-3xl">
-            {isTopRatedView
-              ? "Top Rated Recipes"
-              : isMostReviewedView
-                ? "Most Reviewed Recipes"
-                : "All Recipes"}
+            {pageTitle}
           </h1>
         </div>
         {isFetching && (

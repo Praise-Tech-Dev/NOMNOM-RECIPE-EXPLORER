@@ -5,20 +5,20 @@ import {
 } from "../../../features/recipes/components/recipe-carousel";
 import { useRecipes } from "../../../features/recipes/queries/use-recipes";
 
-const mostReviewedParams = {
+const mostPopularParams = {
   page: 1,
   pageSize: 8,
   sortBy: "reviewCount",
   order: "desc",
 } as const;
 
-const mostReviewedStaleTime = 60_000;
+const mostPopularStaleTime = 60_000;
 
 export default function PopularRecipes() {
   const { data, isPending, isError, isFetching, refetch } = useRecipes(
-    mostReviewedParams,
+    mostPopularParams,
     true,
-    { staleTime: mostReviewedStaleTime },
+    { staleTime: mostPopularStaleTime },
   );
   const viewAllLink = (
     <Link
@@ -31,7 +31,7 @@ export default function PopularRecipes() {
 
   return (
     <section
-      aria-labelledby="most-reviewed-recipes-heading"
+      aria-labelledby="most-popular-recipes-heading"
       className="pb-home-section"
     >
       <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
@@ -40,7 +40,7 @@ export default function PopularRecipes() {
             Most Popular
           </p>
           <h2
-            id="most-reviewed-recipes-heading"
+            id="most-popular-recipes-heading"
             className="mt-1 font-serif text-2xl tracking-tight text-[#292521] sm:text-3xl"
           >
             Most Popular Recipes
@@ -54,7 +54,7 @@ export default function PopularRecipes() {
           role="alert"
           className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
         >
-          <p>Couldn’t refresh the reviews. Showing the last loaded recipes.</p>
+          <p>Couldn’t refresh popular recipes. Showing the last loaded recipes.</p>
           <button
             type="button"
             onClick={() => void refetch()}
@@ -67,7 +67,7 @@ export default function PopularRecipes() {
       )}
 
       {isPending && !data ? (
-        <RecipeCarouselSkeleton label="Most Reviewed recipes" />
+        <RecipeCarouselSkeleton label="Most Popular recipes" />
       ) : isError && !data ? (
         <div
           role="alert"
@@ -86,13 +86,13 @@ export default function PopularRecipes() {
       ) : data?.recipes.length ? (
         <div className="mt-4">
           <RecipeCarousel
-            label="Most Reviewed recipes"
+            label="Most Popular recipes"
             recipes={data.recipes}
           />
         </div>
       ) : (
         <p className="mt-4 border border-stone-200 bg-stone-50 px-4 py-6 text-sm text-slate-600">
-          No reviewed recipes are available yet.
+          No popular recipes are available yet.
         </p>
       )}
     </section>
