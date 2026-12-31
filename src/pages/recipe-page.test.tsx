@@ -4,6 +4,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import RecipePage from "./receipe-page";
 
+const mocks = vi.hoisted(() => ({
+  useRecipes: vi.fn(),
+  refetch: vi.fn(),
+}));
+
 // Helper component to track current URL query parameters in tests
 function LocationDisplay() {
   const location = useLocation();
@@ -12,13 +17,7 @@ function LocationDisplay() {
 
 // Mock hooks to isolate UI & debounce testing
 vi.mock("../features/recipes/queries/use-recipes", () => ({
-  useRecipes: () => ({
-    data: { recipes: [], total: 0 },
-    isPending: false,
-    isError: false,
-    isPlaceholderData: false,
-    isFetching: false,
-  }),
+  useRecipes: mocks.useRecipes,
 }));
 
 vi.mock("../features/recipes/queries/use-recipe-tags", () => ({
@@ -35,6 +34,15 @@ describe("RecipePage Debounced Search", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     queryClient = new QueryClient();
+    mocks.refetch.mockReset();
+    mocks.useRecipes.mockReturnValue({
+      data: { recipes: [], total: 0 },
+      isPending: false,
+      isError: false,
+      isPlaceholderData: false,
+      isFetching: false,
+      refetch: mocks.refetch,
+    });
   });
 
   afterEach(() => {
@@ -107,5 +115,47 @@ describe("RecipePage Debounced Search", () => {
     expect(
       screen.getByRole("heading", { name: "Most Reviewed Recipes" }),
     ).toBeInTheDocument();
+  });
+
+  it("shows a recipe-list skeleton while the first page is loading", () => {
+    mocks.useRecipes.mockReturnValue({
+      data: undefined,
+      isPending: true,
+      isError: false,
+      isPlaceholderData: false,
+      isFetching: true,
+      refetch: mocks.refetch,
+    });
+
+    renderWithProviders();
+
+    expect(
+      screen.getByRole("status", { name: "Loading recipes" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Loading...")).not.toBeInTheDocument();
+  });
+
+  it("shows an empty state when the current query has no recipes", () => {
+    renderWithProviders();
+
+    expect(
+      screen.getByRole("heading", { name: "No recipes found" }),
+    ).toBeInTheDocument();
+  });
+
+  it("offers a retry action when recipes fail to load", async () => {
+    mocks.useRecipes.mockReturnValue({
+      data: undefined,
+      isPending: false,
+      isError: true,
+      isPlaceholderData: false,
+      isFetching: false,
+      refetch: mocks.refetch,
+    });
+
+    renderWithProviders();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+
+    expect(mocks.refetch).toHaveBeenCalledOnce();
   });
 });

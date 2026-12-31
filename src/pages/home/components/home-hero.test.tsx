@@ -85,7 +85,7 @@ describe("HomeHero", () => {
     expect(screen.getByText("By Carter Rivera")).toHaveClass("font-semibold");
     expect(
       screen.getByText(
-        /Tired of bland meals\? Discover how to make Classic Margherita Pizza at home/,
+        /Tired of bland meals\? Learn how to make Classic Margherita Pizza at home/,
       ),
     ).toBeInTheDocument();
     expect(screen.getByText("By Carter Rivera")).toBeInTheDocument();

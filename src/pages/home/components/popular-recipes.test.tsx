@@ -80,10 +80,10 @@ describe("PopularRecipes", () => {
     renderMostReviewed();
 
     expect(
-      screen.getByRole("heading", { name: "Most Reviewed Recipes" }),
+      screen.getByRole("heading", { name: "Most Popular Recipes" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "View All Most Reviewed" }),
+      screen.getByRole("link", { name: "View All Most Popular" }),
     ).toHaveAttribute("href", "/recipes?sortBy=reviewCount&order=desc");
     expect(
       screen.getByRole("region", { name: "Most Reviewed recipes" }),

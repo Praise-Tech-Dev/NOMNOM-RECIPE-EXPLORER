@@ -2,8 +2,6 @@
 import { useSearchParams } from "react-router-dom";
 import RecipeCard from "../features/recipes/components/recipe-card";
 import { useRecipes } from "../features/recipes/queries/use-recipes";
-import { ErrorState } from "../shared/components/error-state";
-import { LoadingIndicator } from "../shared/components/loading-indicator";
 import { useEffect, useState } from "react";
 import type {
   SortField,
@@ -13,8 +11,9 @@ import { useRecipeTags } from "../features/recipes/queries/use-recipe-tags";
 import RecentlyViewedRecipes from "../features/recipes/components/recently-viewed-recipes";
 import { useSelector } from "@tanstack/react-store";
 import { recipeStore, toggleRecipeView } from "../features/recipes/store/recipe-ui-store";
-import { ChevronDown, Grid2X2, List } from "lucide-react";
+import { ChevronDown, Grid2X2, List, Search } from "lucide-react";
 import AddRecipeModal from "../features/add-recipe/components/add-recipe-modal";
+import { RecipeListSkeleton } from "../features/recipes/components/recipe-list-skeleton";
 
 export default function RecipePage() {
   // const [page, setPage] = useState(1);
@@ -90,8 +89,14 @@ export default function RecipePage() {
   }, [searchInput, q, setSearchParams]);
 
   const params = { page, pageSize, q, tag, sortBy, order, mealType };
-  const { data, isPending, isError, isPlaceholderData, isFetching } =
-    useRecipes(params);
+  const {
+    data,
+    isPending,
+    isError,
+    isPlaceholderData,
+    isFetching,
+    refetch,
+  } = useRecipes(params);
 
   const {
     data: tags,
@@ -107,9 +112,30 @@ export default function RecipePage() {
   // console.log("TAGS:", tags);
   // console.log("IS ARRAY:", Array.isArray(tags));
 
-  if (isPending) return <LoadingIndicator />;
+  if (isPending) return <RecipeListSkeleton variant={recipeView} />;
 
-  if (isError) return <ErrorState message="Unable to load recipes page." />;
+  if (isError) {
+    return (
+      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div
+          role="alert"
+          className="border border-red-200 bg-red-50 px-5 py-6 text-red-950"
+        >
+          <p className="font-serif text-xl">We couldn’t load the recipes.</p>
+          <p className="mt-1 text-sm text-red-900">
+            Please try again in a moment.
+          </p>
+          <button
+            type="button"
+            onClick={() => void refetch()}
+            className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full bg-[#e4381b] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c92e16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92e16]"
+          >
+            Try again
+          </button>
+        </div>
+      </section>
+    );
+  }
 
   const { total } = data;
 
@@ -118,11 +144,12 @@ export default function RecipePage() {
   
 
   return (
-    <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-4 md:gap-6 lg:gap-8">
+    <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
       {!isFiltering && <RecentlyViewedRecipes />}
 
       <form
-        className="my-4 flex flex-col space-y-4"
+        role="search"
+        className="flex flex-col gap-4 border-y border-stone-200 py-5"
         onSubmit={
           (event) => event.preventDefault()
           //   {
@@ -144,15 +171,21 @@ export default function RecipePage() {
           // }
         }
       >
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="relative w-full">
+          <Search
+            aria-hidden="true"
+            size={18}
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-stone-500"
+          />
           <input
-            type="text"
+            type="search"
             value={searchInput}
             onChange={(event) => {
               setSearchInput(event.target.value);
             }}
             placeholder="Search recipes..."
-            className="w-full border rounded-md px-4 py-2 sm:flex-1"
+            aria-label="Search recipes"
+            className="min-h-12 w-full rounded-xl border border-stone-300 bg-white py-3 pl-11 pr-4 text-[#292521] outline-none transition placeholder:text-stone-500 focus:border-[#e4381b] focus:ring-2 focus:ring-[#e4381b]/20"
           />
 
           {/* <button
@@ -163,7 +196,7 @@ export default function RecipePage() {
           </button> */}
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap ">
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <div className="relative w-full sm:w-fit">
             <select
               value={tag}
@@ -185,7 +218,8 @@ export default function RecipePage() {
                   return next;
                 });
               }}
-              className="w-full border rounded-sm pl-4 pr-10 py-2 sm:w-auto appearance-none cursor-pointer"
+              aria-label="Filter by tag"
+              className="min-h-11 w-full appearance-none rounded-xl border border-stone-300 bg-white py-2 pl-4 pr-10 text-sm text-[#292521] outline-none transition focus:border-[#e4381b] focus:ring-2 focus:ring-[#e4381b]/20 sm:w-auto"
             >
               <option value="">All Tags</option>
               {tags?.map((tag) => {
@@ -224,7 +258,8 @@ export default function RecipePage() {
                   return next;
                 });
               }}
-              className="w-full border rounded-sm pl-4 pr-10 appearance-none cursor-pointer py-2 sm:w-auto "
+              aria-label="Filter by meal type"
+              className="min-h-11 w-full appearance-none rounded-xl border border-stone-300 bg-white py-2 pl-4 pr-10 text-sm text-[#292521] outline-none transition focus:border-[#e4381b] focus:ring-2 focus:ring-[#e4381b]/20 sm:w-auto"
             >
               <option value="">Meal Type</option>
               <option value="Breakfast">Breakfast</option>
@@ -242,7 +277,8 @@ export default function RecipePage() {
 
           <div className="relative w-full sm:w-fit">
             <select
-              className=" w-full border rounded-sm pl-4 pr-10 py-2  sm:w-auto appearance-none cursor-pointer"
+              aria-label="Sort recipes by"
+              className="min-h-11 w-full appearance-none rounded-xl border border-stone-300 bg-white py-2 pl-4 pr-10 text-sm text-[#292521] outline-none transition focus:border-[#e4381b] focus:ring-2 focus:ring-[#e4381b]/20 sm:w-auto"
               value={sortBy || ""}
               onChange={(event) => {
                 const selectedValue = event.target.value;
@@ -273,7 +309,8 @@ export default function RecipePage() {
 
           <div className="relative w-full sm:w-fit">
             <select
-              className="w-full border rounded-sm pl-4 pr-10 py-2  sm:w-auto appearance-none cursor-pointer"
+              aria-label="Sort order"
+              className="min-h-11 w-full appearance-none rounded-xl border border-stone-300 bg-white py-2 pl-4 pr-10 text-sm text-[#292521] outline-none transition focus:border-[#e4381b] focus:ring-2 focus:ring-[#e4381b]/20 sm:w-auto"
               value={order || ""}
               onChange={(event) => {
                 // const params = new URLSearchParams(searchParams);
@@ -324,7 +361,7 @@ export default function RecipePage() {
                 setSearchInput("");
                 setSearchParams({});
               }}
-              className="bg-gray-200 px-4 py-2 rounded-sm"
+              className="inline-flex min-h-10 items-center justify-center rounded-full border border-stone-300 bg-white px-4 text-sm font-semibold text-[#292521] transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-700"
             >
               Clear filters
             </button>
@@ -332,7 +369,7 @@ export default function RecipePage() {
             <button
               type="button"
               onClick={() => setIsAddRecipeModalOpen(true)}
-              className="rounded-sm bg-black px-4 py-2 text-white"
+              className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#e4381b] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c92e16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92e16]"
             >
               Add Recipe
             </button>
@@ -348,8 +385,8 @@ export default function RecipePage() {
               }}
               className={`flex items-center gap-2 px-3 py-2 text-sm transition ${
                 recipeView === "grid"
-                  ? "bg-black text-white"
-                  : "bg-white text-gray-700 hover:bg-gray-100"
+                  ? "bg-[#292521] text-white"
+                  : "bg-white text-stone-700 hover:bg-stone-100"
               }`}
             >
               <Grid2X2 size={18} />
@@ -366,8 +403,8 @@ export default function RecipePage() {
               }}
               className={`flex items-center gap-2 border-l px-3 py-2 text-sm transition ${
                 recipeView === "compact"
-                  ? "bg-black text-white"
-                  : "bg-white text-gray-700 hover:bg-gray-100"
+                  ? "bg-[#292521] text-white"
+                  : "bg-white text-stone-700 hover:bg-stone-100"
               }`}
             >
               <List size={18} />
@@ -383,13 +420,25 @@ export default function RecipePage() {
         params={params}
       />
 
-      <h2 className="text-lg font-bold">
-        {isTopRatedView
-          ? "Top Rated Recipes"
-          : isMostReviewedView
-            ? "Most Reviewed Recipes"
-            : "All recipes"}
-      </h2>
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#e4381b]">
+            {isFiltering ? "Your search" : "Find your next favorite"}
+          </p>
+          <h1 className="mt-1 font-serif text-2xl tracking-tight text-[#292521] sm:text-3xl">
+            {isTopRatedView
+              ? "Top Rated Recipes"
+              : isMostReviewedView
+                ? "Most Reviewed Recipes"
+                : "All Recipes"}
+          </h1>
+        </div>
+        {isFetching && (
+          <p className="text-sm text-stone-500" aria-live="polite">
+            Updating results…
+          </p>
+        )}
+      </header>
 
       <div
         className={
@@ -398,22 +447,45 @@ export default function RecipePage() {
             : "grid grid-cols-1 gap-4"
         }
       >
-        {data.recipes.map((recipe) => (
-          <RecipeCard key={recipe.id} recipe={recipe} variant={recipeView} />
-        ))}
+        {data.recipes.length > 0 ? (
+          data.recipes.map((recipe) => (
+            <RecipeCard key={recipe.id} recipe={recipe} variant={recipeView} />
+          ))
+        ) : (
+          <div className="col-span-full border border-stone-200 bg-stone-50 px-5 py-8 text-center">
+            <h2 className="font-serif text-xl text-[#292521]">
+              {isFiltering
+                ? "No recipes match those filters"
+                : "No recipes found"}
+            </h2>
+            <p className="mt-2 text-sm text-stone-600">
+              Try a different search or adjust your filters.
+            </p>
+            {isFiltering && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput("");
+                  setSearchParams({});
+                }}
+                className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full bg-[#e4381b] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c92e16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92e16]"
+              >
+                Clear search and filters
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <span className="text-lg font-semibold">Current page: {page}</span>
-        <span className="text-lg font-semibold">Total pages: {totalPages}</span>
+      <div className="flex flex-col gap-3 border-t border-stone-200 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <p className="text-sm font-medium text-stone-600">
+          Page <span className="font-semibold text-[#292521]">{page}</span> of{" "}
+          <span className="font-semibold text-[#292521]">{totalPages}</span>
+        </p>
         <div className="flex gap-2">
           <button
             disabled={page === 1}
-            className={
-              page === 1
-                ? "cursor-not-allowed rounded-xl bg-gray-300 px-4 py-3 text-gray-500"
-                : "rounded-xl bg-black px-4 py-3 text-white"
-            }
+            className="inline-flex min-h-10 items-center justify-center rounded-full border border-stone-300 bg-white px-5 text-sm font-semibold text-[#292521] transition-colors hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-700 disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() =>
               setSearchParams((old) => {
                 const params = new URLSearchParams(old);
@@ -438,11 +510,7 @@ export default function RecipePage() {
                 });
               }
             }}
-            className={
-              isPlaceholderData || isFetching
-                ? "opacity-50 cursor-not-allowed bg-amber-600 px-4 py-4 rounded-xl"
-                : "bg-amber-600 px-4 py-4 rounded-xl text-white"
-            }
+            className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#e4381b] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c92e16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92e16] disabled:cursor-not-allowed disabled:opacity-50"
             disabled={page >= totalPages || isPlaceholderData || isFetching}
           >
             Next page
