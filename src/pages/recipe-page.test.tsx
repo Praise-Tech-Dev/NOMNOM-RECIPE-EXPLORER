@@ -7,6 +7,7 @@ import RecipePage from "./receipe-page";
 const mocks = vi.hoisted(() => ({
   useRecipes: vi.fn(),
   refetch: vi.fn(),
+  useRecipeAuthor: vi.fn(),
 }));
 
 // Helper component to track current URL query parameters in tests
@@ -24,6 +25,10 @@ vi.mock("../features/recipes/queries/use-recipe-tags", () => ({
   useRecipeTags: () => ({ data: [] }),
 }));
 
+vi.mock("../features/recipes/queries/use-recipe-author", () => ({
+  useRecipeAuthor: mocks.useRecipeAuthor,
+}));
+
 vi.mock("../features/add-recipe/mutations/use-add-recipe", () => ({
   useAddRecipe: () => ({ mutate: vi.fn() }),
 }));
@@ -35,6 +40,11 @@ describe("RecipePage Debounced Search", () => {
     vi.useFakeTimers();
     queryClient = new QueryClient();
     mocks.refetch.mockReset();
+    mocks.useRecipeAuthor.mockReset();
+    mocks.useRecipeAuthor.mockReturnValue({
+      data: { firstName: "Jamie", lastName: "Lee" },
+      isError: false,
+    });
     mocks.useRecipes.mockReturnValue({
       data: { recipes: [], total: 0 },
       isPending: false,
@@ -140,6 +150,54 @@ describe("RecipePage Debounced Search", () => {
 
     expect(
       screen.getByRole("heading", { name: "No recipes found" }),
+    ).toBeInTheDocument();
+  });
+
+  it("uses the editorial recipe card with cuisine and ratings in the results", () => {
+    mocks.useRecipes.mockReturnValue({
+      data: {
+        recipes: [
+          {
+            id: 11,
+            name: "Slow-Roasted Tomato and Herb Pasta",
+            ingredients: ["Tomato", "Pasta"],
+            instructions: ["Cook."],
+            prepTimeMinutes: 10,
+            cookTimeMinutes: 25,
+            servings: 2,
+            difficulty: "Easy",
+            cuisine: "Italian",
+            caloriesPerServing: 300,
+            tags: ["Pasta"],
+            userId: 12,
+            image: "https://example.com/recipe.webp",
+            rating: 4.8,
+            reviewCount: 83,
+            mealType: ["Dinner"],
+          },
+        ],
+        total: 1,
+      },
+      isPending: false,
+      isError: false,
+      isPlaceholderData: false,
+      isFetching: false,
+      refetch: mocks.refetch,
+    });
+
+    renderWithProviders();
+
+    expect(
+      screen.getByRole("heading", {
+        name: "Slow-Roasted Tomato and Herb Pasta",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Italian")).toBeInTheDocument();
+    expect(screen.getByText("By Jamie Lee")).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", {
+        name: "Rated 4.8 out of 5 stars from 83 reviews",
+      }),
     ).toBeInTheDocument();
   });
 

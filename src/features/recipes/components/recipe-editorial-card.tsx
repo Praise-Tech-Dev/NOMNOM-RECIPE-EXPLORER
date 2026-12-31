@@ -89,16 +89,21 @@ export function RecipeEditorialCard({
         </div>
 
         <div className="min-w-0 p-3 sm:p-4">
-          <p className="text-[0.62rem] font-bold uppercase tracking-[0.15em] text-[#e4381b]">
-            {recipe.prepTimeMinutes} min prep
-          </p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="inline-flex max-w-full wrap-break-word rounded-full border border-[#f1c7bb] bg-[#fff3ef] px-2.5 py-1 text-xs font-semibold leading-4 text-[#8f2d1b]">
+              {recipe.cuisine}
+            </span>
+            <span className="text-[0.62rem] font-bold uppercase tracking-[0.15em] text-[#e4381b]">
+              {recipe.prepTimeMinutes} min prep
+            </span>
+          </div>
           <RecipeLink
             recipeId={recipe.id}
             to={`/recipes/${recipe.id}`}
             title={recipe.name}
             className="mt-1 block text-[#292521] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92e16]"
           >
-            <h3 className="truncate font-serif text-lg leading-tight sm:text-xl">
+            <h3 className="line-clamp-1 wrap-break-word font-serif text-lg leading-tight sm:text-xl">
               {recipe.name}
             </h3>
           </RecipeLink>
@@ -108,7 +113,7 @@ export function RecipeEditorialCard({
           <div
             role="img"
             aria-label={`Rated ${recipe.rating.toFixed(1)} out of 5 stars from ${reviewLabel}`}
-            className="mt-2 flex items-center gap-1 text-xs text-slate-700"
+            className="mt-2 flex flex-wrap items-center gap-1 text-xs text-slate-700"
           >
             {Array.from({ length: 5 }, (_, index) => (
               <Star

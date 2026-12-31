@@ -1,6 +1,6 @@
 // import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import RecipeCard from "../features/recipes/components/recipe-card";
+import { RecipeEditorialCard } from "../features/recipes/components/recipe-editorial-card";
 import { useRecipes } from "../features/recipes/queries/use-recipes";
 import { useEffect, useState } from "react";
 import type {
@@ -449,7 +449,11 @@ export default function RecipePage() {
       >
         {data.recipes.length > 0 ? (
           data.recipes.map((recipe) => (
-            <RecipeCard key={recipe.id} recipe={recipe} variant={recipeView} />
+            <RecipeEditorialCard
+              key={recipe.id}
+              recipe={recipe}
+              variant={recipeView}
+            />
           ))
         ) : (
           <div className="col-span-full border border-stone-200 bg-stone-50 px-5 py-8 text-center">

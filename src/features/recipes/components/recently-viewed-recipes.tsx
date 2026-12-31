@@ -1,7 +1,7 @@
 import { recipeStore } from "../store/recipe-ui-store";
 import { useRecentlyViewedRecipes } from "../queries/use-recently-viewed-recipes";
 
-import RecipeCard from "./recipe-card";
+import { RecipeEditorialCard } from "./recipe-editorial-card";
 import { useSelector } from "@tanstack/react-store";
 import { LoadingIndicator } from "../../../shared/components/loading-indicator";
 import { ErrorState } from "../../../shared/components/error-state";
@@ -33,9 +33,18 @@ export default function RecentlyViewedRecipes() {
   
 
   return (
-    <div className="space-y-4">
-      <h2 className="text-lg font-bold">Recently Viewed</h2>
-      <div className="border-b w-1/2"></div>
+    <section
+      aria-labelledby="recently-viewed-heading"
+      className="space-y-4"
+    >
+      <header className="border-b border-stone-300 pb-3">
+        <h2
+          id="recently-viewed-heading"
+          className="font-serif text-xl tracking-tight text-[#292521] sm:text-2xl"
+        >
+          Recently Viewed
+        </h2>
+      </header>
       <div
         className={
           recipeView === "grid"
@@ -44,9 +53,13 @@ export default function RecentlyViewedRecipes() {
         }
       >
         {recipes.map((recipe) => (
-          <RecipeCard key={recipe.id} recipe={recipe} variant={recipeView} />
+          <RecipeEditorialCard
+            key={recipe.id}
+            recipe={recipe}
+            variant={recipeView}
+          />
         ))}
       </div>
-    </div>
+    </section>
   );
 }
