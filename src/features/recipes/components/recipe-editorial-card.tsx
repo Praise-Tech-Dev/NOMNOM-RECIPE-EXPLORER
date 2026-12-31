@@ -6,28 +6,18 @@ import type { Recipe } from "../types/recipe.types";
 import { Card } from "./Card";
 import RecipeLink from "./recipe-link";
 import { RecipeImage } from "./recipe-image";
+import { difficultyClassName } from "./recipe-style-helpers";
 
 type RecipeEditorialCardProps = {
   recipe: Recipe;
   variant: "grid" | "compact";
+  onRecipeClick?: () => void;
 };
-
-function difficultyClassName(difficulty: string) {
-  switch (difficulty.toLowerCase()) {
-    case "easy":
-      return "bg-emerald-600 text-white";
-    case "medium":
-      return "bg-amber-500 text-amber-950 ring-1 ring-amber-700/50";
-    case "hard":
-      return "bg-rose-600 text-white";
-    default:
-      return "bg-slate-700 text-white";
-  }
-}
 
 export function RecipeEditorialCard({
   recipe,
   variant,
+  onRecipeClick,
 }: RecipeEditorialCardProps) {
   const isSaved = useSelector(
     recipeStore,
@@ -60,6 +50,7 @@ export function RecipeEditorialCard({
             recipeId={recipe.id}
             to={`/recipes/${recipe.id}`}
             aria-label={`View ${recipe.name} recipe`}
+            onClick={onRecipeClick}
             className="group absolute inset-0 block"
           >
             <RecipeImage
@@ -101,6 +92,7 @@ export function RecipeEditorialCard({
             recipeId={recipe.id}
             to={`/recipes/${recipe.id}`}
             title={recipe.name}
+            onClick={onRecipeClick}
             className="mt-1 block text-[#292521] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c92e16]"
           >
             <h3 className="line-clamp-1 wrap-break-word font-serif text-lg leading-tight sm:text-xl">
